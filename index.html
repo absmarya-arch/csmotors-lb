@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSMotors.lb - Premium Cars Showroom Lebanon</title>
+<style>
+*{margin:0; padding:0; box-sizing:border-box; font-family: 'Segoe UI', Tahoma, sans-serif;}
+body{background:#f5f5f5; color:#333;}
+
+header{background:#000; color:white; padding:25px 20px; text-align:center; box-shadow:0 4px 10px rgba(0,0,0,0.3);}
+header .logo{max-width:220px; margin-bottom:10px; filter:drop-shadow(0 0 10px rgba(212,175,55,0.5));}
+header h1{font-size:28px; letter-spacing:2px; color:#D4AF37;}
+header p{font-size:14px; margin-top:8px; opacity:0.9;}
+header a{color:#25D366; text-decoration:none; font-weight:bold;}
+
+.stats{background:#D4AF37; color:#000; text-align:center; padding:12px; font-weight:bold; font-size:16px;}
+
+.search-bar{background:white; padding:15px; margin:20px auto; max-width:1400px; border-radius:10px; box-shadow:0 2px 8px rgba(0,0,0,0.1); display:flex; gap:10px; flex-wrap:wrap; justify-content:center;}
+.search-bar input, .search-bar select{padding:10px 15px; border:2px solid #ddd; border-radius:8px; font-size:14px; flex:1; min-width:200px;}
+.search-bar button{background:#D4AF37; color:#000; border:none; padding:10px 20px; border-radius:8px; cursor:pointer; font-weight:bold;}
+.search-bar button:hover{background:#B8860B;}
+
+.container{max-width:1400px; margin:30px auto; padding:15px; display:grid; grid-template-columns:repeat(auto-fit, minmax(330px, 1fr)); gap:25px;}
+.car-card{background:white; border-radius:15px; box-shadow:0 4px 15px rgba(0,0,0,0.1); overflow:hidden; transition:0.3s; border-top:3px solid #D4AF37; animation:fadeIn 0.5s;}
+@keyframes fadeIn{from{opacity:0; transform:translateY(20px);} to{opacity:1; transform:translateY(0);}}
+.car-card:hover{transform:translateY(-8px); box-shadow:0 8px 25px rgba(212,175,55,0.3);}
+.car-card img{width:100%; height:240px; object-fit:cover;}
+.car-info{padding:18px;}
+.car-title{font-size:19px; font-weight:bold; color:#000; margin-bottom:5px;}
+.price{font-size:22px; font-weight:bold; color:#D4AF37; margin-bottom:12px;}
+.negotiable{color:#28a745; font-size:14px;}
+.features{display:grid; grid-template-columns:1fr 1fr; gap:6px; margin:12px 0; max-height:180px; overflow-y:auto;}
+.features li{list-style:none; background:#f0f0f0; padding:5px 8px; border-radius:6px; font-size:12px;}
+.condition{background:#e8f5e9; padding:10px; border-radius:8px; margin:12px 0; font-size:13px; border-left:3px solid #28a745;}
+.contact{background:#000; color:white; padding:12px; text-align:center; border-radius:10px; margin-top:12px;}
+.contact a{color:#D4AF37; text-decoration:none; font-weight:bold; display:block; margin:3px 0;}
+.location{margin:8px 0; font-size:14px; color:#555;}
+.badge{background:#D4AF37; color:#000; padding:3px 8px; border-radius:5px; font-size:11px; margin-right:5px; font-weight:bold;}
+footer{background:#000; color:#D4AF37; text-align:center; padding:15px; margin-top:30px; font-size:14px;}
+.hidden{display:none;}
+
+/* زر واتساب ثابت */
+.whatsapp-float{position:fixed; bottom:20px; left:20px; background:#25D366; color:white; padding:15px 20px; border-radius:50px; text-decoration:none; font-weight:bold; box-shadow:0 4px 15px rgba(37,211,102,0.4); z-index:1000; display:flex; align-items:center; gap:8px;}
+.whatsapp-float:hover{background:#22c55e; transform:scale(1.05);}
+</style>
+</head>
+<body>
+
+<header>
+<!-- 1. اللوجو - حطي الصورة وسميها logo.png داخل imagesCS -->
+<img src="imagesCS/logo.jpg" alt="CSMotors Logo" class="logo">
+<h1>CSMotors.lb</h1>
+<p>Premium Cars Showroom in lebanon</p>
+<p>Contact: <a href="https://wa.me/96171960145">+961 71 960 145</a> | <a href="https://chat.whatsapp.com/IKnzc6gF4KxDpyzG7smZgp">WhatsApp Group</a></p>
+</header>
+
+<!-- 2. عداد السيارات -->
+<div class="stats">🚗 Available Cars: <span id="carCount">7</span></div>
+
+<!-- 3. شريط البحث -->
+<div class="search-bar">
+<input type="text" id="searchInput" placeholder="Search by brand, model... e.g BMW">
+<select id="brandFilter">
+<option value="all">All Brands</option>
+<option value="bmw">BMW</option>
+<option value="cadillac">Cadillac</option>
+<option value="porsche">Porsche</option>
+<option value="nissan">Nissan</option>
+<option value="audi">Audi</option>
+<option value="peugeot">Peugeot</option>
+</select>
+<button onclick="filterCars()">Search</button>
+</div>
+
+<div class="container" id="carContainer">
+
+<!-- BMW G20 330i -->
+<div class="car-card" data-brand="bmw" data-name="bmw 330i 2019">
+<img src="imagesCS/Bmw g20.jpg" alt="BMW G20 330i M Pack 2019">
+<div class="car-info">
+<div class="car-title"><span class="badge">M Pack</span>BMW 330i 2019</div>
+<div class="price">$`34,500</div>
+<div style="font-size:13px; color:#666; margin-bottom:10px;">86k miles - Engine B46</div>
+<ul class="features">
+<li>✓ RGH DIL + Ambient light</li><li>✓ LCI rear bumper + Vteck diffuser</li>
+<li>✓ M titanium + carbon quad tips</li><li>✓ Lip + Side skirts + Spoiler</li>
+<li>✓ Mirror caps + Laser taillights</li><li>✓ Forged carbon steering</li>
+<li>✓ Crystal gear + M seat belts</li><li>✓ Alcantara roof + Arceo rims</li>
+<li>✓ M340 calipers + discs</li><li>✓ Carplay + Android Auto</li>
+<li>✓ Premium package</li><li>✓ Big screen + Touch + HUD</li>
+<li>✓ Leather seats heated & ventilated</li><li>✓ Digital dashboard</li>
+</ul>
+<div class="condition"><b>Condition:</b><br>Highly maintained - Service done at 70k miles<br>Oil: Liqui Moly Moligen</div>
+<div class="contact"><a href="https://wa.me/96171960145" target="_blank">Call / WhatsApp Now</a></div>
+</div>
+</div>
+
+<!-- Cadillac ATS -->
+<div class="car-card" data-brand="cadillac" data-name="cadillac ats 2016">
+<img src="imagesCS/Cadilllac 2016 ats.jpg" alt="Cadillac ATS 2016">
+<div class="car-info">
+<div class="car-title">Cadillac ATS 2016</div>
+<div class="price">`$11,500</div>
+<ul class="features"><li>✓ Good condition</li></ul>
+<div class="condition"><b>Condition:</b><br>Good condition</div>
+<div class="location">📍 Baabdath</div>
+<div class="contact"><a href="https://wa.me/96171960145" target="_blank">Call / WhatsApp Now</a></div>
+</div>
+</div>
+
+<!-- Porsche Cayenne -->
+<div class="car-card" data-brand="porsche" data-name="porsche cayenne 2011">
+<img src="imagesCS/image01.jpeg" alt="Porsche Cayenne 2011">
+<div class="car-info">
+<div class="car-title">Porsche Cayenne 2011</div>
+<div class="price">$`14,800</div>
+<ul class="features">
+<li>✓ Luxury line</li><li>✓ GTS Rims</li><li>✓ Special plate number</li><li>✓ Laser lights original</li>
+<li>✓ Panoramic roof</li><li>✓ Rear power sunshades</li><li>✓ Folding mirrors</li><li>✓ Front & rear sensors</li>
+</ul>
+<div class="condition"><b>Condition:</b><br>Fully serviced - Excellent mechanical condition - Ready to drive</div>
+<div class="location">📍 Dekwaneh, Beirut</div>
+<div class="contact"><a href="https://wa.me/96171960145" target="_blank">Call / WhatsApp Now</a></div>
+</div>
+</div>
+
+<!-- Nissan Rogue -->
+<div class="car-card" data-brand="nissan" data-name="nissan rogue 2017">
+<img src="imagesCS/Nissan roghue 2017.jpg" alt="Nissan Rogue 2017">
+<div class="car-info">
+<div class="car-title">Nissan Rogue 2017</div>
+<div class="price">`$12,100</div>
+<ul class="features">
+<li>✓ 2.0 4 Cylinder</li><li>✓ Automatic</li><li>✓ Rear view camera</li><li>✓ Bluetooth</li>
+</ul>
+<div class="condition"><b>Condition:</b><br>Excellent mechanical condition - Ready to drive</div>
+<div class="location">📍 Zahle</div>
+<div class="contact"><a href="https://wa.me/96171960145" target="_blank">Call / WhatsApp Now</a></div>
+</div>
+</div>
+
+<!-- Audi A4 -->
+<div class="car-card" data-brand="audi" data-name="audi a4 2010">
+<img src="imagesCS/Audi A4 2010.jpg" alt="Audi A4 2010">
+<div class="car-info">
+<div class="car-title">Audi A4 2010</div>
+<div class="price">$`5,000</div>
+<ul class="features"><li>✓ 1.8T Engine</li><li>✓ Good condition</li></ul>
+<div class="condition"><b>Condition:</b><br>Good condition</div>
+<div class="location">📍 Beirut</div>
+<div class="contact"><a href="https://wa.me/96171960145" target="_blank">Call / WhatsApp Now</a></div>
+</div>
+</div>
+
+<!-- Audi A4 -->
+<div class="car-card" data-brand="bmw" data-name="E46 318i Coupe 2001">
+<img src="imagesCS/E46 318i Coupe 2001.jpeg" alt="BMW E46 318i Coupe 2001">
+<div class="car-info">
+<div class="car-title">E46 318i Coupe 2001</div>
+<div class="price">$`3,200</div>
+<ul class="features"><li>✓ 1.8 Automatic ac</li><li>✓ Bluetooth radio new speakers</li></ul>
+<div class="condition"><b>Condition:</b><br>Need interior seat<br>4 New tires<br>Ready to drive</div>
+<div class="location">📍 Saptieh</div>
+<div class="contact"><a href="https://wa.me/96171960145" target="_blank">Call / WhatsApp Now</a></div>
+</div>
+</div>
+
+<!-- Peugeot 307 -->
+<div class="car-card" data-brand="peugeot" data-name="peugeot 307 2005">
+<img src="imagesCS/Peugeot 307 2005.jpg" alt="Peugeot 307 2005">
+<div class="car-info">
+<div class="car-title">Peugeot 307 2005</div>
+<div class="price">`$3,500 <span class="negotiable">- Negotiable</span></div>
+<ul class="features"><li>✓ Manual Transmission</li><li>✓ Good condition</li></ul>
+<div class="condition"><b>Condition:</b><br>Good condition</div>
+<div class="location">📍 Dekwene</div>
+<div class="contact"><a href="https://wa.me/96171960145" target="_blank">Call / WhatsApp Now</a></div>
+</div>
+</div>
+
+</div>
+
+<footer>© 2026 CSMotors.lb - All Rights Reserved | Lebanon</footer>
+
+<!-- 4. زر واتساب ثابت -->
+<a href="https://wa.me/96171960145" class="whatsapp-float" target="_blank">💬 WhatsApp Us</a>
+
+<script>
+// كود البحث + العداد
+function filterCars() {
+let input = document.getElementById('searchInput').value.toLowerCase();
+let brand = document.getElementById('brandFilter').value;
+let cars = document.querySelectorAll('.car-card');
+let visibleCount = 0;
+
+cars.forEach(car => {
+let name = car.getAttribute('data-name');
+let carBrand = car.getAttribute('data-brand');
+
+if((name.includes(input) || input === '') && (brand === 'all' || brand === carBrand)) {
+car.classList.remove('hidden');
+visibleCount++;
+} else {
+car.classList.add('hidden');
+}
+});
+
+document.getElementById('carCount').innerText = visibleCount;
+}
+
+document.getElementById('searchInput').addEventListener('keyup', filterCars);
+document.getElementById('brandFilter').addEventListener('change', filterCars);
+</script>
+
+</body>
+</html>
